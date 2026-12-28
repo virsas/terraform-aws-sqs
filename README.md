@@ -17,13 +17,13 @@ A Terraform module for managing [Amazon Simple Queue Service (SQS)](https://docs
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.0, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0, < 7.0 |
 
 ---
 
@@ -35,7 +35,7 @@ Create a FIFO queue with SQS-owned encryption and the default dead-letter queue:
 
 ```hcl
 module "sqs" {
-  source = "git::https://github.com/virsas/terraform-aws-sqs.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-sqs.git?ref=v3.0"
 
   name        = "vss-application-events"
   accountID   = "123456789012"
@@ -50,7 +50,7 @@ Create a standard queue encrypted with a customer managed KMS key, with long pol
 
 ```hcl
 module "sqs_standard" {
-  source = "git::https://github.com/virsas/terraform-aws-sqs.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-sqs.git?ref=v3.0"
 
   name        = "vss-application-jobs"
   accountID   = "123456789012"
@@ -81,7 +81,7 @@ Attach an access policy to the queue. The module renders `./json/sqs/vss-applica
 
 ```hcl
 module "sqs_with_policy" {
-  source = "git::https://github.com/virsas/terraform-aws-sqs.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-sqs.git?ref=v3.0"
 
   name        = "vss-application-notifications"
   accountID   = "123456789012"
@@ -99,7 +99,7 @@ Create a standalone standard queue without a dead-letter queue or redrive policy
 
 ```hcl
 module "sqs_simple" {
-  source = "git::https://github.com/virsas/terraform-aws-sqs.git?ref=v2.0"
+  source = "git::https://github.com/virsas/terraform-aws-sqs.git?ref=v3.0"
 
   name        = "vss-application-audit"
   accountID   = "123456789012"
