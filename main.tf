@@ -1,19 +1,19 @@
 resource "aws_sqs_queue" "vss_deadletter" {
   count = var.deadletter_enabled ? 1 : 0
 
-  name                       = var.fifo ? "${var.name}_deadletter.fifo" : "${var.name}_deadletter"
-  fifo_queue                 = var.fifo
+  name       = var.fifo ? "${var.name}_deadletter.fifo" : "${var.name}_deadletter"
+  fifo_queue = var.fifo
 
   sqs_managed_sse_enabled           = var.sse_enabled ? true : null
   kms_master_key_id                 = var.sse_enabled ? null : try(var.kms, null)
   kms_data_key_reuse_period_seconds = var.kms_reuse_in_seconds
 
-  message_retention_seconds  = var.deadletter_message_retention_seconds
+  message_retention_seconds = var.deadletter_message_retention_seconds
 }
 
 resource "aws_sqs_queue" "vss" {
-  name                       = var.fifo ? "${var.name}.fifo" : var.name
-  fifo_queue                 = var.fifo
+  name       = var.fifo ? "${var.name}.fifo" : var.name
+  fifo_queue = var.fifo
 
   sqs_managed_sse_enabled           = var.sse_enabled ? true : null
   kms_master_key_id                 = var.sse_enabled ? null : try(var.kms, null)
@@ -33,10 +33,10 @@ resource "aws_sqs_queue_policy" "policy" {
 
   queue_url = aws_sqs_queue.vss.url
   policy = templatefile("${var.policy_path}/${var.name}.json", {
-    account = "${var.accountID}"
-    region = "${var.region}"
+    account     = "${var.accountID}"
+    region      = "${var.region}"
     environment = "${var.environment}"
-    name = "${var.name}"
+    name        = "${var.name}"
   })
 
   depends_on = [aws_sqs_queue.vss]
